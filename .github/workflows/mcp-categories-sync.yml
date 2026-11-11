@@ -15,16 +15,16 @@ name: MCP Categories Sync
 #     drift opens/updates a tracking issue so a new category can't rot silently.
 
 on:
-  pull_request:
-    paths:
-      - 'src/components/pages/doc/mcp-setup-configurator/**'
-      - 'content/docs/shared-content/mcp-tools.md'
-      - 'content/docs/cli/mcp.md'
-      - 'scripts/check-mcp-categories-sync.mjs'
-      - '.github/workflows/mcp-categories-sync.yml'
-  schedule:
-    # Every day at 9:00 AM UTC (after the agent-discovery and skills checks)
-    - cron: '0 9 * * *'
+  # Disabled: databricks-ghec-untrusted-runner-group is not available to this repo.
+  # pull_request:
+  #   paths:
+  #     - 'src/components/pages/doc/mcp-setup-configurator/**'
+  #     - 'content/docs/shared-content/mcp-tools.md'
+  #     - 'content/docs/cli/mcp.md'
+  #     - 'scripts/check-mcp-categories-sync.mjs'
+  #     - '.github/workflows/mcp-categories-sync.yml'
+  # schedule:
+  #   - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -34,9 +34,7 @@ permissions:
 jobs:
   check:
     name: 'Check MCP tool categories are in sync'
-    runs-on:
-      group: databricks-ghec-untrusted-runner-group
-      labels: linux-ubuntu-latest-untrusted-2core-8gb
+    runs-on: ubuntu-latest
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2
